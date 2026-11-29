@@ -85,9 +85,10 @@ function Index() {
               <Sparkles className="h-4 w-4" /> Campaña juvenil de concientización
             </span>
             <h1 className="mt-6 font-display text-4xl font-bold leading-tight sm:text-6xl">
-              En internet, <span className="text-primary">el respeto</span> también <span className="text-pink">importa</span>
+              Ciberacoso: <span className="text-primary">conócelo</span>, <span className="text-pink">prevenlo</span> y actúa
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+            <p className="mt-4 font-display text-xl font-semibold text-primary">En internet, el respeto también importa.</p>
+            <p className="mt-4 max-w-xl text-lg text-muted-foreground">
               El ciberacoso se puede prevenir. Aprende a reconocerlo, a protegerte y a apoyar a quien lo necesita.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
