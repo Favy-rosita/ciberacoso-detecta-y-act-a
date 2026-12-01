@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActuarRouteImport } from './routes/actuar'
+import { Route as PrevencionRouteImport } from './routes/prevencion'
+import { Route as QueEsRouteImport } from './routes/que-es'
+import { Route as RecursosRouteImport } from './routes/recursos'
+import { Route as TiposRouteImport } from './routes/tipos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActuarRoute = ActuarRouteImport.update({
+  id: '/actuar',
+  path: '/actuar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrevencionRoute = PrevencionRouteImport.update({
+  id: '/prevencion',
+  path: '/prevencion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QueEsRoute = QueEsRouteImport.update({
+  id: '/que-es',
+  path: '/que-es',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecursosRoute = RecursosRouteImport.update({
+  id: '/recursos',
+  path: '/recursos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TiposRoute = TiposRouteImport.update({
+  id: '/tipos',
+  path: '/tipos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/actuar': typeof ActuarRoute
+  '/prevencion': typeof PrevencionRoute
+  '/que-es': typeof QueEsRoute
+  '/recursos': typeof RecursosRoute
+  '/tipos': typeof TiposRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/actuar': typeof ActuarRoute
+  '/prevencion': typeof PrevencionRoute
+  '/que-es': typeof QueEsRoute
+  '/recursos': typeof RecursosRoute
+  '/tipos': typeof TiposRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/actuar': typeof ActuarRoute
+  '/prevencion': typeof PrevencionRoute
+  '/que-es': typeof QueEsRoute
+  '/recursos': typeof RecursosRoute
+  '/tipos': typeof TiposRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/actuar' | '/prevencion' | '/que-es' | '/recursos' | '/tipos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/actuar' | '/prevencion' | '/que-es' | '/recursos' | '/tipos'
+  id:
+    | '__root__'
+    | '/'
+    | '/actuar'
+    | '/prevencion'
+    | '/que-es'
+    | '/recursos'
+    | '/tipos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActuarRoute: typeof ActuarRoute
+  PrevencionRoute: typeof PrevencionRoute
+  QueEsRoute: typeof QueEsRoute
+  RecursosRoute: typeof RecursosRoute
+  TiposRoute: typeof TiposRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actuar': {
+      id: '/actuar'
+      path: '/actuar'
+      fullPath: '/actuar'
+      preLoaderRoute: typeof ActuarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prevencion': {
+      id: '/prevencion'
+      path: '/prevencion'
+      fullPath: '/prevencion'
+      preLoaderRoute: typeof PrevencionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/que-es': {
+      id: '/que-es'
+      path: '/que-es'
+      fullPath: '/que-es'
+      preLoaderRoute: typeof QueEsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recursos': {
+      id: '/recursos'
+      path: '/recursos'
+      fullPath: '/recursos'
+      preLoaderRoute: typeof RecursosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tipos': {
+      id: '/tipos'
+      path: '/tipos'
+      fullPath: '/tipos'
+      preLoaderRoute: typeof TiposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActuarRoute: ActuarRoute,
+  PrevencionRoute: PrevencionRoute,
+  QueEsRoute: QueEsRoute,
+  RecursosRoute: RecursosRoute,
+  TiposRoute: TiposRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

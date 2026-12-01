@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Each content section is its own route (`src/routes/<slug>.tsx`) rendering a section component from `src/components/secciones.tsx` inside `<Pagina>`, which supplies header, back-to-home button and footer. Why: the user wants one page per menu button, each with a way back to the home page.
